@@ -1,0 +1,34 @@
+type User @table {
+  username: String!
+  email: String!
+  createdAt: Timestamp!
+  displayName: String
+  department: String
+}
+
+type Problem @table {
+  title: String!
+  description: String!
+  severity: String!
+  status: String!
+  createdAt: Timestamp!
+  reporter: User
+  assignedToUser: User
+  problemType: String
+}
+
+type Attachment @table {
+  fileUrl: String!
+  fileName: String!
+  createdAt: Timestamp!
+  fileType: String
+  problem: Problem
+}
+
+type ProblemUpdate @table {
+  updateText: String!
+  createdAt: Timestamp!
+  newStatus: String
+  problem: Problem
+  user: User
+}

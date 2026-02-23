@@ -1,0 +1,82 @@
+query ListAllProblems @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users.") {
+  problems(orderBy: [{createdAt: DESC}]) {
+    id
+    title
+    status
+    severity
+    description
+    createdAt
+    reporter {
+      id
+      displayName
+      email
+    }
+    assignedToUser {
+      id
+      displayName
+      email
+    }
+  }
+}
+
+query GetProblemDetails($problemId: UUID!) @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users.") {
+  problem(id: $problemId) {
+    id
+    title
+    description
+    problemType
+    severity
+    status
+    createdAt
+    reporter {
+      id
+      displayName
+      email
+    }
+    assignedToUser {
+      id
+      displayName
+      email
+    }
+    attachments_on_problem {
+      id
+      fileName
+      fileType
+      fileUrl
+      createdAt
+    }
+    problemUpdates_on_problem(orderBy: [{createdAt: DESC}]) {
+      id
+      updateText
+      newStatus
+      createdAt
+      user {
+        id
+        displayName
+      }
+    }
+  }
+}
+
+mutation CreateProblem($title: String!, $description: String!, $severity: String!, $status: String!, $problemType: String, $assignedToUserId: UUID) @auth(level: USER) {
+  problem_insert(data: {
+    title: $title,
+    description: $description,
+    severity: $severity,
+    status: $status,
+    problemType: $problemType,
+    reporterId_expr: "auth.uid",
+    assignedToUserId: $assignedToUserId,
+    createdAt_expr: "request.time"
+  })
+}
+
+mutation AddProblemUpdate($problemId: UUID!, $updateText: String!, $newStatus: String) @auth(level: USER) {
+  problemUpdate_insert(data: {
+    problemId: $problemId,
+    updateText: $updateText,
+    newStatus: $newStatus,
+    userId_expr: "auth.uid",
+    createdAt_expr: "request.time"
+  })
+}

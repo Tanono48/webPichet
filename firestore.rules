@@ -1,0 +1,47 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 🔎 ตรวจสอบว่า Login หรือยัง
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // 🧑‍🏫 ตรวจสอบว่าเป็น Admin
+    function isAdmin() {
+      return isSignedIn() &&
+      get(/databases/$(database)/documents/users/$(request.auth.uid))
+      .data.role == "admin";
+    }
+
+    // 🖥️ ข้อมูลคอมพิวเตอร์
+    match /computers/{pcId} {
+      // ทุกคนดูได้
+      allow read: if true;
+
+      // แก้ไขได้เฉพาะ Admin
+      allow create, update, delete: if isAdmin();
+    }
+
+    // 📝 แจ้งปัญหา
+    match /reports/{reportId} {
+      // ผู้ใช้ที่ Login แจ้งได้
+      allow create: if isSignedIn();
+
+      // อ่านได้เฉพาะผู้ที่ Login
+      allow read: if isSignedIn();
+
+      // แก้ไขสถานะได้เฉพาะ Admin
+      allow update, delete: if isAdmin();
+    }
+
+    // 👤 ข้อมูลผู้ใช้
+    match /users/{userId} {
+      // เจ้าของดูข้อมูลตัวเองได้
+      allow read: if request.auth.uid == userId;
+
+      // Admin จัดการได้ทั้งหมด
+      allow write: if isAdmin();
+    }
+  }
+}

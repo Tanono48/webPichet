@@ -1,0 +1,135 @@
+/* พื้นหลังทั้งหน้า */
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+  font-family: "Prompt", sans-serif;
+}
+
+/* กล่องหลัก */
+.container {
+  max-width: 480px;
+  margin: 40px auto;
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* หัวข้อ */
+h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #1f2937;
+  font-weight: 600;
+}
+
+h3 {
+  margin-top: 20px;
+  font-weight: 600;
+  color: #374151;
+}
+
+/* input + textarea */
+input,
+textarea {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 15px;
+  border-radius: 12px;
+  border: 1px solid #d1d5db;
+  font-size: 14px;
+  transition: 0.3s;
+  box-sizing: border-box;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+textarea {
+  min-height: 80px;
+  resize: none;
+}
+
+/* ปุ่ม */
+button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-bottom: 12px;
+}
+
+/* ปุ่มตรวจสอบ */
+button:nth-of-type(1) {
+  background: #2563eb;
+  color: white;
+}
+
+button:nth-of-type(1):hover {
+  background: #1e40af;
+}
+
+/* ปุ่มแจ้งปัญหา */
+button:nth-of-type(2) {
+  background: #ef4444;
+  color: white;
+}
+
+button:nth-of-type(2):hover {
+  background: #dc2626;
+}
+
+/* สถานะ */
+.status-green {
+  color: #16a34a;
+  font-weight: 600;
+}
+
+.status-red {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+/* เส้นแบ่ง */
+hr {
+  margin: 25px 0;
+  border: none;
+  height: 1px;
+  background: #e5e7eb;
+}
+
+/* กล่องประวัติ */
+.history-card {
+  background: #f9fafb;
+  padding: 15px;
+  border-radius: 14px;
+  margin-bottom: 12px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  transition: 0.2s;
+}
+
+.history-card:hover {
+  transform: translateY(-3px);
+}
+
+.history-card p {
+  margin: 5px 0;
+  font-size: 14px;
+  color: #374151;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+  .container {
+    margin: 20px;
+    padding: 20px;
+  }
+}

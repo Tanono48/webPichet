@@ -1,0 +1,64 @@
+body {
+  font-family: "Inter", system-ui;
+  margin: 0;
+  background: #f3f4f6 !important;
+}
+
+.card {
+  max-width: 900px;
+  margin: 40px auto;
+  background: white;
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.08);
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 10px;
+  margin: 6px 0;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+button {
+  background: #2563eb;
+  color: white;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+}
+
+.status {
+  color: white;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+table {
+  width: 100%;
+  margin-top: 12px;
+}
+
+@media (max-width: 600px) {
+  table, thead {
+    display: none;
+  }
+}
+.ticket {
+  display: flex;
+  justify-content: space-between;
+  margin: 10px 0;
+  gap: 10px;
+}
+
+@media (max-width: 600px) {
+  .ticket {
+    flex-direction: column;
+  }
+
+  button, select {
+    width: 100%;
+  }
+}

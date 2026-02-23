@@ -1,0 +1,63 @@
+mutation SeedData @auth(level: PUBLIC, insecureReason: "This is seed data for development purposes and contains no sensitive information.") {
+  user_insertMany(data: [
+    {
+      id: "97ed8f1c-6d1a-4c9f-8a0b-1f2e3d4c5b6a",
+      username: "john.doe",
+      email: "john.doe@example.com",
+      createdAt: "2023-01-01T10:00:00Z",
+      displayName: "John Doe",
+      department: "IT"
+    },
+    {
+      id: "a1b2c3d4-e5f6-7890-1234-567890abcdef",
+      username: "jane.smith",
+      email: "jane.smith@example.com",
+      createdAt: "2023-01-05T11:30:00Z",
+      displayName: "Jane Smith",
+      department: "Support"
+    }
+  ])
+  problem_insertMany(data: [
+    {
+      id: "b2e1f3a4-d5c6-8e9f-0123-456789abcdef",
+      assignedToUserId: "97ed8f1c-6d1a-4c9f-8a0b-1f2e3d4c5b6a",
+      reporterId: "a1b2c3d4-e5f6-7890-1234-567890abcdef",
+      createdAt: "2023-01-10T14:00:00Z",
+      description: "User cannot connect to the Wi-Fi network in Building A.",
+      problemType: "Network Issue",
+      severity: "High",
+      status: "Open",
+      title: "Wi-Fi connectivity issue"
+    },
+    {
+      id: "c4d3e2f1-a0b9-6c7d-8e9f-0123456789ab",
+      reporterId: "97ed8f1c-6d1a-4c9f-8a0b-1f2e3d4c5b6a",
+      createdAt: "2023-01-12T09:15:00Z",
+      description: "Printer in office 3B is out of toner and paper.",
+      problemType: "Hardware Issue",
+      severity: "Medium",
+      status: "Assigned",
+      title: "Office 3B Printer Problem"
+    }
+  ])
+  problemUpdate_insertMany(data: [
+    {
+      id: "d6e5f4c3-b2a1-0987-6543-210fedcba987",
+      problemId: "b2e1f3a4-d5c6-8e9f-0123-456789abcdef",
+      userId: "97ed8f1c-6d1a-4c9f-8a0b-1f2e3d4c5b6a",
+      createdAt: "2023-01-10T14:30:00Z",
+      newStatus: "Assigned",
+      updateText: "Assigned to John Doe for investigation."
+    }
+  ])
+  attachment_insertMany(data: [
+    {
+      id: "e8f7d6c5-a4b3-2109-8765-4321fedcba98",
+      problemId: "b2e1f3a4-d5c6-8e9f-0123-456789abcdef",
+      createdAt: "2023-01-10T14:10:00Z",
+      fileName: "wifi_error_screenshot.png",
+      fileType: "image/png",
+      fileUrl: "https://example.com/attachments/wifi_error_screenshot.png"
+    }
+  ])
+}
